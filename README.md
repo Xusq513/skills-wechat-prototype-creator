@@ -14,35 +14,6 @@
 
 适合用于物业系统、OA 系统、商城系统、预约系统、报修系统、审批系统、校园服务、社区服务等业务场景的原型设计和演示。
 
-## 项目结构
-
-```text
-.
-├── README.md
-└── skills/
-    └── wechat-prototype-creator/
-        ├── SKILL.md
-        ├── references/
-        │   ├── boilerplate.html
-        │   ├── boilerplate.css
-        │   └── boilerplate.js
-        └── examples/
-            └── property-system/
-                ├── index.html
-                ├── style.css
-                └── script.js
-```
-
-核心文件说明：
-
-| 文件 | 说明 |
-| --- | --- |
-| `skills/wechat-prototype-creator/SKILL.md` | Skill 主说明，告诉 AI 什么时候触发、如何规划页面、如何基于模板生成原型 |
-| `references/boilerplate.html` | 原型 HTML 基础骨架 |
-| `references/boilerplate.css` | 手机壳、小程序组件、主题皮肤、控制台样式 |
-| `references/boilerplate.js` | 路由、状态控制、日志、Toast、抽屉等通用交互逻辑 |
-| `examples/property-system/` | 智慧物业小程序示例，可作为生成新原型的参考 |
-
 ## 和 Claude Code 结合使用
 
 ### 方式一：作为 Claude Code Skill 使用
@@ -164,6 +135,35 @@ Codex 没有 Claude Code Skills 的自动触发机制时，可以把这个 Skill
 - index.html 正确引用 style.css 和 script.js
 - 可直接用浏览器打开预览
 ```
+
+## 项目结构
+
+```text
+.
+├── README.md
+└── skills/
+    └── wechat-prototype-creator/
+        ├── SKILL.md
+        ├── references/
+        │   ├── boilerplate.html
+        │   ├── boilerplate.css
+        │   └── boilerplate.js
+        └── examples/
+            └── property-system/
+                ├── index.html
+                ├── style.css
+                └── script.js
+```
+
+核心文件说明：
+
+| 文件 | 说明 |
+| --- | --- |
+| `skills/wechat-prototype-creator/SKILL.md` | Skill 主说明，告诉 AI 什么时候触发、如何规划页面、如何基于模板生成原型 |
+| `references/boilerplate.html` | 原型 HTML 基础骨架 |
+| `references/boilerplate.css` | 手机壳、小程序组件、主题皮肤、控制台样式 |
+| `references/boilerplate.js` | 路由、状态控制、日志、Toast、抽屉等通用交互逻辑 |
+| `examples/property-system/` | 智慧物业小程序示例，可作为生成新原型的参考 |
 
 ## 生成原型时的建议约束
 
