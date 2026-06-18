@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>微信小程序高保真原型模拟器</title>
+  <!-- 引入 Google Fonts（选用适合现代 UI 的 Outfit 和 Noto Sans SC） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- 引入模拟器通用皮肤样式及微信高保真组件库 -->
+  <link rel="stylesheet" href="boilerplate.css">
+</head>
+<body>
+
+  <!-- ===== SIMULATOR TOP HEADER ===== -->
+  <header>
+    <div class="logo-area">
+      <h1>原型模拟系统 <span>V1.0.0</span></h1>
+    </div>
+    <div class="header-info">
+      <span>微信小程序前端高保真交互模拟与调试任意门</span>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- LEFT PANEL: Simulated Mobile App Viewport (左侧物理手机壳) -->
+    <div class="mockup-panel">
+      <div class="phone-container">
+        <!-- iPhone 物理刘海 Notch -->
+        <div class="phone-notch"></div>
+        
+        <!-- App 微信端沙箱 (可以通过 skin-default/skin-blue/skin-gold/skin-eye 进行换肤) -->
+        <div class="app skin-default" id="app">
+          
+          <!-- ===== 微信状态栏 (StatusBar) ===== -->
+          <div class="status-bar">
+            <span class="time" id="statusTime">09:41</span>
+            <div class="status-icons">
+              <span>📶</span><span>📶</span><span>🔋</span>
+            </div>
+          </div>
+
+          <!-- ===== 微信导航栏 (NavBar) ===== -->
+          <div class="nav-bar" id="navBar">
+            <button class="back" id="navBack" onclick="goBack()">‹</button>
+            <div class="title" id="navTitle">页面标题</div>
+            <!-- 微信右侧标志性胶囊按钮 -->
+            <div class="right">
+              <div class="wechat-capsule" onclick="showToast('点击了小程序胶囊菜单')">
+                <div class="capsule-dot"></div>
+                <div class="capsule-ring"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 小程序单页容器 (PageContainer) ===== -->
+          <div class="page-container" id="pageContainer">
+
+            <!-- ==================== 页面 1: 小程序首页 (Home) ==================== -->
+            <div class="page active" id="page-home">
+              <!-- 精美的主视觉 Banner -->
+              <div class="card" style="background: var(--app-banner-bg); color: #fff; border: none; margin-top: 12px;">
+                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 6px;">🎯 微信小程序高保真原型</h2>
+                <p style="font-size: 13px; opacity: 0.9; line-height: 1.5;">这里是为物业、OA等系统定制的微信小程序高保真样板。点击下方卡片或右侧穿梭门开始演示！</p>
+                <div class="space-8"></div>
+              </div>
+
+              <!-- 快捷网格入口 (示例) -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px 12px;">
+                <div class="card" style="margin: 0; padding: 14px; text-align: center; cursor: pointer;" onclick="navigateTo('login')">
+                  <div style="font-size: 28px; margin-bottom: 4px;">👤</div>
+                  <div style="font-size: 14px; font-weight: 500;">微信登录</div>
+                  <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 2px;">模拟一键授权登录</div>
+                </div>
+                <div class="card" style="margin: 0; padding: 14px; text-align: center; cursor: pointer;" onclick="toggleDrawer(true)">
+                  <div style="font-size: 28px; margin-bottom: 4px;">📥</div>
+                  <div style="font-size: 14px; font-weight: 500;">底部抽屉</div>
+                  <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 2px;">弹出原生微信抽屉</div>
+                </div>
+              </div>
+
+              <!-- 示例表单卡片 (展示组件库) -->
+              <div class="card">
+                <div class="card-title">📝 示例组件展示</div>
+                
+                <div class="form-group">
+                  <div class="form-label">模拟输入框 <span class="required">*</span></div>
+                  <input class="form-input" type="text" id="demoInput" placeholder="请输入任意文本...">
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label">选项卡 (胶囊单选)</div>
+                  <div class="chip-group" id="demoChips">
+                    <span class="chip selected" onclick="document.querySelectorAll('#demoChips .chip').forEach(c=>c.classList.remove('selected')); this.classList.add('selected'); addLog('[User Action] 选中胶囊: 选项A');">选项 A</span>
+                    <span class="chip" onclick="document.querySelectorAll('#demoChips .chip').forEach(c=>c.classList.remove('selected')); this.classList.add('selected'); addLog('[User Action] 选中胶囊: 选项B');">选项 B</span>
+                  </div>
+                </div>
+                
+                <button class="btn-primary" onclick="const val = document.getElementById('demoInput').value || '未输入内容'; showToast('输入内容: ' + val); addLog('[User Action] 点击提交，输入内容为: ' + val);">确认提交</button>
+              </div>
+
+              <div class="space-12"></div>
+            </div>
+
+            <!-- ==================== 页面 2: 微信授权登录页 (Login) ==================== -->
+            <div class="page" id="page-login">
+              <div style="display: flex; flex-direction: column; align-items: center; padding: 40px 32px 20px;">
+                <div style="width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, var(--app-primary), var(--app-primary-hover)); display: flex; align-items: center; justify-content: center; font-size: 36px; color: #fff; font-weight: 700; margin-bottom: 16px;">💬</div>
+                <h2 style="font-size: 20px; font-weight: 700; color: var(--app-text); margin-bottom: 8px;">欢迎登录小程序</h2>
+                <p style="font-size: 14px; color: var(--app-text-muted); text-align: center; line-height: 1.6; margin-bottom: 32px;">高保真交互模拟<br>登录后即可进行核心业务逻辑交互</p>
+                
+                <!-- 微信一键登录主按钮 -->
+                <button class="btn-primary" onclick="doLogin()">
+                  <span style="font-size: 20px; margin-right: 6px; vertical-align: middle;">💬</span>微信用户一键授权登录
+                </button>
+                <div class="space-12"></div>
+                <button class="btn-secondary" onclick="goBack()">返回上一页</button>
+                
+                <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 30px; text-align: center;">
+                  登录即代表同意 <a href="#" style="color: var(--app-primary); text-decoration: none;" onclick="event.preventDefault(); showToast('用户协议与隐私政策');">《用户协议》</a> 与 <a href="#" style="color: var(--app-primary); text-decoration: none;" onclick="event.preventDefault(); showToast('隐私政策');">《隐私政策》</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== 页面 3: 个人中心页 (My) ==================== -->
+            <div class="page" id="page-my">
+              <!-- 头像及背景区 -->
+              <div style="background: var(--app-my-header-bg); padding: 24px 20px; color: var(--app-my-header-text); display: flex; align-items: center; gap: 16px;">
+                <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); display: flex; align-items: center; justify-content: center; font-size: 28px;">👤</div>
+                <div>
+                  <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 2px;">微信测试用户</h3>
+                  <p style="font-size: 12px; opacity: 0.85;">系统管理员 (Admin)</p>
+                </div>
+              </div>
+
+              <!-- 统计卡片 (示例) -->
+              <div class="card" style="display: flex; padding: 16px 0; margin-top: -12px; position: relative; z-index: 10;">
+                <div style="flex: 1; text-align: center; border-right: 1px solid var(--app-border);">
+                  <div style="font-size: 18px; font-weight: 700; color: var(--app-text);">12</div>
+                  <div style="font-size: 12px; color: var(--app-text-muted); margin-top: 2px;">进行中</div>
+                </div>
+                <div style="flex: 1; text-align: center; border-right: 1px solid var(--app-border);">
+                  <div style="font-size: 18px; font-weight: 700; color: var(--app-text);">86</div>
+                  <div style="font-size: 12px; color: var(--app-text-muted); margin-top: 2px;">已完成</div>
+                </div>
+                <div style="flex: 1; text-align: center;">
+                  <div style="font-size: 18px; font-weight: 700; color: var(--app-text);">98%</div>
+                  <div style="font-size: 12px; color: var(--app-text-muted); margin-top: 2px;">好评率</div>
+                </div>
+              </div>
+
+              <!-- 功能功能列表组 -->
+              <div class="list-group">
+                <div class="list-item" onclick="showToast('已进入我的设置')">
+                  <div class="item-icon">⚙️</div>
+                  <div class="item-content"><div class="item-title">个人信息设置</div></div>
+                  <div class="item-arrow">›</div>
+                </div>
+                <div class="list-item" onclick="showToast('已进入通知中心')">
+                  <div class="item-icon">🔔</div>
+                  <div class="item-content"><div class="item-title">系统消息通知</div></div>
+                  <div class="item-arrow">›</div>
+                </div>
+                <div class="list-item" onclick="showToast('已进入帮助中心')">
+                  <div class="item-icon">💡</div>
+                  <div class="item-content"><div class="item-title">在线帮助与反馈</div></div>
+                  <div class="item-arrow">›</div>
+                </div>
+              </div>
+
+              <div class="space-12"></div>
+            </div>
+
+          </div>
+
+          <!-- ===== 微信底部 Tab 导航栏 (TabBar) ===== -->
+          <div class="tab-bar">
+            <button class="tab-item active" data-tab="home" onclick="switchTab('home')">
+              <span class="tab-icon">🏠</span>
+              <span>首页</span>
+            </button>
+            <button class="tab-item" data-tab="my" onclick="switchTab('my')">
+              <span class="tab-icon">👤</span>
+              <span>我的</span>
+            </button>
+          </div>
+
+          <!-- ===== 微信自带黑色浮动提示 (WeChat Toast) ===== -->
+          <div id="toast" style="position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 24px; border-radius: 20px; font-size: 14px; z-index: 999; display: none; pointer-events: none; white-space: nowrap; max-width: 80vw; text-overflow: ellipsis; overflow: hidden;"></div>
+
+          <!-- ===== 微信弹窗浮层与底部抽屉面版 (Drawer & Modals Overlay) ===== -->
+          <div class="modal-overlay" id="modalOverlay" onclick="toggleDrawer(false)"></div>
+          <div class="bottom-drawer" id="bottomDrawer">
+            <div class="drawer-header">
+              <div class="drawer-title">微信小程序抽屉面板</div>
+              <div class="drawer-close" onclick="toggleDrawer(false)">×</div>
+            </div>
+            <div style="font-size: 14px; color: var(--app-text); line-height: 1.6;">
+              <p>这是一个通用的微信风格底部弹窗抽屉。</p>
+              <p style="margin-top: 8px; color: var(--app-text-muted);">开发时，你可以基于本样式，直接填充任意详情数据、表单或多级配置选项。</p>
+            </div>
+            <div class="space-12"></div>
+            <button class="btn-primary" onclick="toggleDrawer(false)">确认关闭</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+    <!-- RIGHT PANEL: Simulator Dashboard Controls (右侧开发任意门控制台) -->
+    <div class="control-panel">
+      
+      <!-- 面板 1：模拟器全局状态控制 -->
+      <div class="panel-card">
+        <h2>🛠️ 模拟器全局状态控制</h2>
+        <div class="control-grid">
+          
+          <div class="control-item">
+            <label for="stateLogin">微信登录模拟</label>
+            <select id="stateLogin" onchange="updateSimState()">
+              <option value="false" selected>未登录 (权限限制)</option>
+              <option value="true">已登录 (wechat_user)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="stateSkin">小程序换肤设置</label>
+            <select id="stateSkin" onchange="updateSimState()">
+              <option value="default" selected>经典绿 (经典微信风格)</option>
+              <option value="blue">科技蓝 (AI数据太空风格)</option>
+              <option value="gold">秋意金 (宣纸赤金红风格)</option>
+              <option value="eye">护眼绿 (静谧护眼灰风格)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="stateRole">模拟系统角色</label>
+            <select id="stateRole" onchange="updateSimState()">
+              <option value="user" selected>普通用户 (User)</option>
+              <option value="admin">系统管理员 (Admin)</option>
+              <option value="guest">访客模式 (Guest)</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 面板 2：页面穿梭目录 (快捷键跳过前置条件直接达) -->
+      <div class="panel-card">
+        <h2>🚀 原型页面快捷穿梭任意门 (Dev Bypass)</h2>
+        <div class="nav-grid">
+          
+          <button class="nav-btn active" id="btn_home" onclick="shuttleNavigate('home')">
+            <span class="page-id">P01</span>
+            <strong>小程序首页</strong>
+          </button>
+          
+          <button class="nav-btn" id="btn_login" onclick="shuttleNavigate('login')">
+            <span class="page-id">P02</span>
+            <strong>微信登录授权页</strong>
+          </button>
+  
+          <button class="nav-btn" id="btn_my" onclick="shuttleNavigate('my')">
+            <span class="page-id">P03</span>
+            <strong>个人中心页面</strong>
+          </button>
+  
+        </div>
+      </div>
+
+      <!-- 面板 3：系统运行时事件交互日志 -->
+      <div class="panel-card">
+        <h2>💻 原型系统交互日志</h2>
+        <div class="console-logs" id="consoleLogs">
+          <div class="log-line">[System] 微信原型模拟器样板初始化成功。当前页面：首页 (P01)。</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ===== 载入模拟路由与状态控制脚本 ===== -->
+  <script src="boilerplate.js"></script>
+
+</body>
+</html>

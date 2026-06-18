@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>智慧物业社区小程序高保真原型</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- 引入解耦后的框架组件样式 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== SIMULATOR TOP HEADER ===== -->
+  <header>
+    <div class="logo-area">
+      <h1>智慧物业云社区 <span>高保真原型</span></h1>
+    </div>
+    <div class="header-info">
+      <span>微信小程序多角色交互模拟及客服派单日志 (V1.0 物业演示版)</span>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- LEFT PANEL: Simulated Mobile App Viewport -->
+    <div class="mockup-panel">
+      <div class="phone-container">
+        <!-- iPhone刘海 -->
+        <div class="phone-notch"></div>
+        
+        <!-- App 沙箱容器 -->
+        <div class="app skin-default" id="app">
+          
+          <!-- ===== 微信状态栏 (StatusBar) ===== -->
+          <div class="status-bar">
+            <span class="time" id="statusTime">09:41</span>
+            <div class="status-icons">
+              <span>📶</span><span>📶</span><span>🔋</span>
+            </div>
+          </div>
+
+          <!-- ===== 微信导航栏 (NavBar) ===== -->
+          <div class="nav-bar" id="navBar">
+            <button class="back" id="navBack" onclick="goBack()">‹</button>
+            <div class="title" id="navTitle">社区首页</div>
+            <!-- 微信右上角胶囊 -->
+            <div class="right">
+              <div class="wechat-capsule" onclick="showToast('点击了小程序胶囊菜单')">
+                <div class="capsule-dot"></div>
+                <div class="capsule-ring"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 小程序单页容器 ===== -->
+          <div class="page-container" id="pageContainer">
+
+            <!-- ==================== 页面 1: 社区首页 (home) ==================== -->
+            <div class="page active" id="page-home">
+              <!-- 社区服务Banner -->
+              <div class="card" style="background: var(--app-banner-bg); color: #fff; border: none; margin-top: 12px;">
+                <h2 style="font-size: 18px; font-weight: 700;">🌸 融创智慧社区</h2>
+                <p style="font-size: 12px; opacity: 0.9; margin-top: 4px; line-height: 1.4;">为您营造安全、舒适、便捷的智慧社区居住环境，在线报修缴费，即时派单处理。</p>
+                <div style="display:inline-block; font-size:11px; background:rgba(255,255,255,0.25); padding:2px 10px; border-radius:12px; margin-top:8px;">物业直连·全天候响应</div>
+              </div>
+
+              <!-- 快捷业务宫格 -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 0 16px 12px;">
+                <div class="card" style="margin: 0; padding: 12px 6px; text-align: center; cursor: pointer;" onclick="navigateTo('repair')">
+                  <div style="font-size: 24px; margin-bottom: 2px;">🔧</div>
+                  <div style="font-size: 13px; font-weight: bold;">一键报修</div>
+                </div>
+                <div class="card" style="margin: 0; padding: 12px 6px; text-align: center; cursor: pointer;" onclick="navigateTo('payment')">
+                  <div style="font-size: 24px; margin-bottom: 2px;">💰</div>
+                  <div style="font-size: 13px; font-weight: bold;">物业缴费</div>
+                </div>
+                <div class="card" style="margin: 0; padding: 12px 6px; text-align: center; cursor: pointer;" onclick="toggleDrawer(true)">
+                  <div style="font-size: 24px; margin-bottom: 2px;">📞</div>
+                  <div style="font-size: 13px; font-weight: bold;">联系客服</div>
+                </div>
+              </div>
+
+              <!-- 社区通告卡片 -->
+              <div class="card">
+                <div class="card-title">📢 社区最新通告</div>
+                <div class="list-item" style="padding: 10px 0; border-bottom: 1px dashed var(--app-border);" onclick="showToast('本周四上午9:00至11:30将进行电梯维保，届时将暂停使用，请合理安排出行')">
+                  <div class="item-content">
+                    <div style="font-size: 14px; font-weight: 500; color: var(--app-text);">【通知】8号楼西侧电梯例行维保</div>
+                    <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 4px;">发布时间：2026-06-18</div>
+                  </div>
+                </div>
+                <div class="list-item" style="padding: 10px 0; border-bottom: none;" onclick="showToast('夏季高空抛物多发，请各位业主切勿在阳台边缘堆放易落物品，共同维护头顶安全')">
+                  <div class="item-content">
+                    <div style="font-size: 14px; font-weight: 500; color: var(--app-text);">【警示】严禁高空抛物倡议书</div>
+                    <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 4px;">发布时间：2026-06-15</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="space-12"></div>
+            </div>
+
+            <!-- ==================== 页面 2: 微信登录页 (login) ==================== -->
+            <div class="page" id="page-login">
+              <div style="display: flex; flex-direction: column; align-items: center; padding: 40px 32px 20px;">
+                <div style="width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, var(--app-primary), var(--app-primary-hover)); display: flex; align-items: center; justify-content: center; font-size: 36px; color: #fff; font-weight: 700; margin-bottom: 16px;">💬</div>
+                <h2 style="font-size: 20px; font-weight: 700; color: var(--app-text); margin-bottom: 8px;">融创智慧社区</h2>
+                <p style="font-size: 14px; color: var(--app-text-muted); text-align: center; line-height: 1.6; margin-bottom: 32px;">在线报修与费用交纳平台<br>登录后可查看您名下的房产与账单</p>
+                
+                <button class="btn-primary" onclick="doLogin()">
+                  <span style="font-size: 20px; margin-right: 6px; vertical-align: middle;">💬</span>微信快捷授权登录
+                </button>
+                <div class="space-12"></div>
+                <button class="btn-secondary" onclick="goBack()">返回上一页</button>
+                
+                <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 30px; text-align: center;">
+                  登录即代表您同意名下房产的 <a href="#" style="color: var(--app-primary); text-decoration: none;" onclick="event.preventDefault(); showToast('业主授权协议');">《业主服务授权协议》</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== 页面 3: 一键报修表单 (repair) ==================== -->
+            <div class="page" id="page-repair">
+              <div class="card" style="margin-top: 12px;">
+                <div class="card-title">🔧 发起在线故障报修</div>
+                
+                <div class="form-group">
+                  <div class="form-label">报修房号/地址 <span class="required">*</span></div>
+                  <input class="form-input" type="text" id="repairRoom" value="8号楼-2单元-1203室" placeholder="例如：1号楼-1-101">
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label">严重程度 <span class="required">*</span></div>
+                  <div class="chip-group" id="repairLevel">
+                    <span class="chip selected" onclick="document.querySelectorAll('#repairLevel .chip').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">一般</span>
+                    <span class="chip" onclick="document.querySelectorAll('#repairLevel .chip').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">紧急</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label">故障描述 <span class="required">*</span></div>
+                  <textarea class="form-input" id="repairDesc" rows="4" placeholder="请详细描述需要报修的部位及现象，如：卫生间漏水、公区路灯损坏等..."></textarea>
+                </div>
+
+                <div class="space-12"></div>
+                <button class="btn-primary" onclick="submitRepair()">确认提交报修</button>
+                <div class="space-8"></div>
+                <button class="btn-secondary" onclick="goBack()">取消并返回</button>
+              </div>
+            </div>
+
+            <!-- ==================== 页面 4: 报修列表页 (repairs) ==================== -->
+            <div class="page" id="page-repairs">
+              <div style="padding: 12px 16px 4px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 15px; font-weight: bold; color: var(--app-text);">社区报修单跟踪</span>
+                <button class="btn-primary" onclick="navigateTo('repair')" style="width: auto; height: 28px; line-height: 28px; font-size: 12px; padding: 0 12px; border-radius: 14px;">+ 我要报修</button>
+              </div>
+              
+              <!-- 动态装载的报修卡片容器 -->
+              <div id="repairListWrap" style="padding: 0 16px;">
+                <!-- 由 renderRepairList() 渲染 -->
+              </div>
+            </div>
+
+            <!-- ==================== 页面 5: 在线缴费页 (payment) ==================== -->
+            <div class="page" id="page-payment">
+              <div class="card" style="margin-top: 12px;">
+                <div class="card-title">💰 我的业主账单</div>
+                <p style="font-size: 12px; color: var(--app-text-muted); margin-bottom: 12px;">房产绑定: 8号楼-2单元-1203室 (张先生)</p>
+                <div class="divider"></div>
+                
+                <!-- 账单列表 -->
+                <div id="billListWrap">
+                  <!-- 由 renderBillList() 渲染 -->
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== 页面 6: 业主中心 (my) ==================== -->
+            <div class="page" id="page-my">
+              <!-- 顶部信息 -->
+              <div style="background: var(--app-my-header-bg); padding: 24px 20px; color: var(--app-my-header-text); display: flex; align-items: center; gap: 16px;">
+                <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); display: flex; align-items: center; justify-content: center; font-size: 28px;">👤</div>
+                <div>
+                  <h3 style="font-size: 18px; font-weight: 600;" id="myUsername">业主-张先生</h3>
+                  <p style="font-size: 12px; opacity: 0.85; margin-top: 2px;" id="myUserdesc">8号楼-2单元-1203室</p>
+                </div>
+              </div>
+
+              <!-- 统计 -->
+              <div class="card" style="display: flex; padding: 14px 0; margin-top: -12px; position: relative; z-index: 10;">
+                <div style="flex: 1; text-align: center; border-right: 1px solid var(--app-border);" onclick="navigateTo('repairs')">
+                  <div style="font-size: 16px; font-weight: 700; color: var(--app-text);">2 项</div>
+                  <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 2px;">报修记录</div>
+                </div>
+                <div style="flex: 1; text-align: center; border-right: 1px solid var(--app-border);" onclick="navigateTo('payment')">
+                  <div style="font-size: 16px; font-weight: 700; color: var(--app-text);">未交清</div>
+                  <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 2px;">待缴费用</div>
+                </div>
+                <div style="flex: 1; text-align: center;" onclick="showToast('积分商城开发中')">
+                  <div style="font-size: 16px; font-weight: 700; color: var(--app-text);">2500</div>
+                  <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 2px;">社区积分</div>
+                </div>
+              </div>
+
+              <!-- 功能功能菜单 -->
+              <div class="list-group">
+                <div class="list-item" onclick="showToast('智能门禁开锁中...')">
+                  <div class="item-icon">🔑</div>
+                  <div class="item-content"><div class="item-title">社区蓝牙门禁</div></div>
+                  <div class="item-arrow">›</div>
+                </div>
+                <div class="list-item" onclick="showToast('已进入车牌绑定设置')">
+                  <div class="item-icon">🚗</div>
+                  <div class="item-content"><div class="item-title">我的车辆与车位</div></div>
+                  <div class="item-arrow">›</div>
+                </div>
+                <div class="list-item" onclick="navigateTo('payment')">
+                  <div class="item-icon">📊</div>
+                  <div class="item-content"><div class="item-title">历史缴费账单</div></div>
+                  <div class="item-arrow">›</div>
+                </div>
+              </div>
+
+              <div class="space-12"></div>
+            </div>
+
+          </div>
+
+          <!-- ===== 微信底部 Tab 导航栏 (TabBar) ===== -->
+          <div class="tab-bar">
+            <button class="tab-item active" data-tab="home" onclick="switchTab('home')">
+              <span class="tab-icon">🏠</span>
+              <span>首页</span>
+            </button>
+            <button class="tab-item" data-tab="repairs" onclick="switchTab('repairs')">
+              <span class="tab-icon">🔧</span>
+              <span>工单</span>
+            </button>
+            <button class="tab-item" data-tab="my" onclick="switchTab('my')">
+              <span class="tab-icon">👤</span>
+              <span>我的</span>
+            </button>
+          </div>
+
+          <!-- ===== 微信自带黑色浮动提示 (WeChat Toast) ===== -->
+          <div id="toast" style="position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 24px; border-radius: 20px; font-size: 14px; z-index: 999; display: none; pointer-events: none; white-space: nowrap; max-width: 80vw; text-overflow: ellipsis; overflow: hidden;"></div>
+
+          <!-- ===== 底部抽屉与蒙层 ===== -->
+          <div class="modal-overlay" id="modalOverlay" onclick="toggleDrawer(false)"></div>
+          <div class="bottom-drawer" id="bottomDrawer">
+            <div class="drawer-header">
+              <div class="drawer-title">社区物业服务中心</div>
+              <div class="drawer-close" onclick="toggleDrawer(false)">×</div>
+            </div>
+            <div style="font-size: 14px; color: var(--app-text); line-height: 1.6;">
+              <p>📍 <strong>前台地址：</strong>8号楼底商物业服务中心大厅</p>
+              <p style="margin-top: 6px;">📞 <strong>服务热线：</strong>400-888-9999 (工作时间 08:30 - 21:00)</p>
+              <p style="margin-top: 6px; color: var(--app-text-muted);">如遇紧急漏水、停电等突发安全状况，请随时拨打值班热线进行紧急派单。</p>
+            </div>
+            <div class="space-12"></div>
+            <button class="btn-primary" onclick="toggleDrawer(false)">关闭窗口</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+    <!-- RIGHT PANEL: Simulator Dashboard Controls -->
+    <div class="control-panel">
+      
+      <!-- 面板 1：模拟器全局状态控制 -->
+      <div class="panel-card">
+        <h2>🛠️ 模拟器全局状态控制</h2>
+        <div class="control-grid">
+          
+          <div class="control-item">
+            <label for="stateLogin">微信登录模拟</label>
+            <select id="stateLogin" onchange="updateSimState()">
+              <option value="false">未登录 (拦截权限)</option>
+              <option value="true" selected>已登录 (zhang_owner)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="stateSkin">小程序换肤设置</label>
+            <select id="stateSkin" onchange="updateSimState()">
+              <option value="default" selected>经典绿 (经典微信风格)</option>
+              <option value="blue">科技蓝 (AI数据太空风格)</option>
+              <option value="gold">秋意金 (宣纸赤金红风格)</option>
+              <option value="eye">护眼绿 (静谧护眼灰风格)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="stateRole">模拟当前用户身份</label>
+            <select id="stateRole" onchange="updateSimState()">
+              <option value="owner" selected>社区业主 (Owner - 仅查看本人)</option>
+              <option value="admin">物业客服 (Staff - 接单派工审核)</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 面板 2：页面穿梭目录 -->
+      <div class="panel-card">
+        <h2>🚀 原型页面快捷穿梭任意门 (Dev Bypass)</h2>
+        <div class="nav-grid">
+          
+          <button class="nav-btn active" id="btn_home" onclick="shuttleNavigate('home')">
+            <span class="page-id">P01</span>
+            <strong>社区首页</strong>
+          </button>
+          
+          <button class="nav-btn" id="btn_login" onclick="shuttleNavigate('login')">
+            <span class="page-id">P02</span>
+            <strong>微信登录授权页</strong>
+          </button>
+
+          <button class="nav-btn" id="btn_repair" onclick="shuttleNavigate('repair')">
+            <span class="page-id">P03</span>
+            <strong>一键在线报修页</strong>
+          </button>
+
+          <button class="nav-btn" id="btn_repairs" onclick="shuttleNavigate('repairs')">
+            <span class="page-id">P04</span>
+            <strong>报修工单列表页</strong>
+          </button>
+
+          <button class="nav-btn" id="btn_payment" onclick="shuttleNavigate('payment')">
+            <span class="page-id">P05</span>
+            <strong>在线缴费页</strong>
+          </button>
+  
+          <button class="nav-btn" id="btn_my" onclick="shuttleNavigate('my')">
+            <span class="page-id">P06</span>
+            <strong>业主中心页面</strong>
+          </button>
+  
+        </div>
+      </div>
+
+      <!-- 面板 3：系统运行时事件交互日志 -->
+      <div class="panel-card">
+        <h2>💻 原型系统交互日志</h2>
+        <div class="console-logs" id="consoleLogs">
+          <div class="log-line">[System] 物业模拟系统原型加载成功。当前默认：社区首页 (P01)。</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 引入业务控制脚本 -->
+  <script src="script.js"></script>
+
+</body>
+</html>

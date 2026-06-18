@@ -1,0 +1,972 @@
+/* ==========================================================================
+   ===== WECHAT PROTOTYPE SIMULATOR FRAMEWORK & UI BOILERPLATE CSS =====
+   ========================================================================== */
+
+:root {
+  --panel-bg: #0f172a;
+  --panel-card: rgba(30, 41, 59, 0.7);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-text: #f3f4f6;
+  --panel-muted: #9ca3af;
+  --phone-border: #475569;
+  --phone-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   ===== APP SKIN THEMES (Dynamic CSS Variables Switchable via JS) =====
+   ========================================================================== */
+
+/* 皮肤 1: 经典微信绿 (Default WeChat Green Theme) */
+#app.skin-default {
+  --app-primary: #07C160;
+  --app-primary-hover: #06ad56;
+  --app-primary-light: #e6fcf0;
+  --app-bg: #f3faf6;
+  --app-card-bg: rgba(255, 255, 255, 0.96);
+  --app-card-shadow: 0 4px 20px rgba(7, 193, 96, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --app-text: #0F172A;
+  --app-text-muted: #475569;
+  --app-border: rgba(7, 193, 96, 0.12);
+  --app-nav-bg: #ffffff;
+  --app-nav-text: #0F172A;
+  --app-nav-border: rgba(7, 193, 96, 0.1);
+  --app-banner-bg: linear-gradient(135deg, #07C160, #06ad56, #059e4e);
+  --app-tab-bg: #ffffff;
+  --app-tab-text: #8E8E93;
+  --app-tab-active-text: #07C160;
+  --app-tab-border: rgba(0, 0, 0, 0.08);
+  --app-my-header-bg: linear-gradient(135deg, #07C160, #059e4e);
+  --app-my-header-text: #ffffff;
+}
+
+/* 皮肤 2: 科技数智蓝 (Tech Cyber Blue Theme) */
+#app.skin-blue {
+  --app-primary: #3b82f6;
+  --app-primary-hover: #2563eb;
+  --app-primary-light: rgba(59, 130, 246, 0.12);
+  --app-bg: #0B0F19;
+  --app-card-bg: rgba(17, 24, 39, 0.88);
+  --app-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 12px rgba(59, 130, 246, 0.12);
+  --app-text: #F8FAFC;
+  --app-text-muted: #94A3B8;
+  --app-border: rgba(59, 130, 246, 0.16);
+  --app-nav-bg: #111827;
+  --app-nav-text: #F8FAFC;
+  --app-nav-border: rgba(59, 130, 246, 0.15);
+  --app-banner-bg: linear-gradient(135deg, #1e40af, #2563eb, #3b82f6);
+  --app-tab-bg: #111827;
+  --app-tab-text: #64748B;
+  --app-tab-active-text: #38BDF8;
+  --app-tab-border: rgba(59, 130, 246, 0.15);
+  --app-my-header-bg: linear-gradient(135deg, #1e3a8a, #0b0f19);
+  --app-my-header-text: #F8FAFC;
+}
+
+/* 皮肤 3: 雅致赤金红 (Classic Gold Red Theme) */
+#app.skin-gold {
+  --app-primary: #B22222;
+  --app-primary-hover: #8B0000;
+  --app-primary-light: #FFF5F5;
+  --app-bg: #FAF6EE;
+  --app-card-bg: rgba(255, 255, 255, 0.96);
+  --app-card-shadow: 0 4px 20px rgba(124, 45, 18, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --app-text: #7C2D12;
+  --app-text-muted: #9A3412;
+  --app-border: #F1E2C3;
+  --app-nav-bg: #B22222;
+  --app-nav-text: #ffffff;
+  --app-nav-border: #8B0000;
+  --app-banner-bg: linear-gradient(135deg, #d32f2f, #b71c1c, #7C2D12);
+  --app-tab-bg: #B22222;
+  --app-tab-text: rgba(255, 255, 255, 0.6);
+  --app-tab-active-text: #FCD34D;
+  --app-tab-border: #8B0000;
+  --app-my-header-bg: linear-gradient(135deg, #B22222, #7C2D12);
+  --app-my-header-text: #FCD34D;
+}
+
+/* 皮肤 4: 静谧护眼绿 (Quiet Sage Green Theme) */
+#app.skin-eye {
+  --app-primary: #2d6a4f;
+  --app-primary-hover: #1b4332;
+  --app-primary-light: #d8f3dc;
+  --app-bg: #F1F5F9;
+  --app-card-bg: #ffffff;
+  --app-card-shadow: 0 4px 15px rgba(30, 41, 59, 0.02);
+  --app-text: #1E293B;
+  --app-text-muted: #475569;
+  --app-border: #E2E8F0;
+  --app-nav-bg: #ffffff;
+  --app-nav-text: #1E293B;
+  --app-nav-border: #E2E8F0;
+  --app-banner-bg: linear-gradient(135deg, #40916c, #2d6a4f, #1b4332);
+  --app-tab-bg: #ffffff;
+  --app-tab-text: #64748B;
+  --app-tab-active-text: #2d6a4f;
+  --app-tab-border: #E2E8F0;
+  --app-my-header-bg: linear-gradient(135deg, #2d6a4f, #1b4332);
+  --app-my-header-text: #ffffff;
+}
+
+/* ==========================================================================
+   ===== SIMULATOR FRAMEWORK LAYOUT (Left-Right Layout) =====
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Outfit", sans-serif;
+  background-color: var(--panel-bg);
+  color: var(--panel-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Simulator Header */
+header {
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid var(--panel-border);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+
+.logo-area h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a5b4fc 0%, #07C160 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-area span {
+  background: #07C160;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 900;
+}
+
+.header-info {
+  font-size: 0.85rem;
+  color: var(--panel-muted);
+}
+
+.container {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 65px);
+  position: relative;
+}
+
+/* Left Panel: Physical Phone Mockup Container */
+.mockup-panel {
+  width: 460px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
+  border-right: 1px solid var(--panel-border);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mockup-panel::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(7, 193, 96, 0.1) 0%, rgba(7, 193, 96, 0) 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.phone-container {
+  position: relative;
+  width: 375px;
+  height: 760px;
+  background: #f5f5f5;
+  border-radius: 44px;
+  border: 12px solid var(--phone-border);
+  box-shadow: var(--phone-shadow);
+  z-index: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* iPhone notch */
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 22px;
+  background: var(--phone-border);
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  z-index: 99;
+  pointer-events: none;
+}
+
+/* Right Panel: Control Dashboard */
+.control-panel {
+  flex: 1;
+  padding: 1.5rem;
+  background: #0f172a;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel-card {
+  background: var(--panel-card);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.panel-card h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--panel-border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.control-item label {
+  font-size: 0.8rem;
+  color: var(--panel-muted);
+  font-weight: 500;
+}
+
+.control-item select, .control-item input {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--panel-border);
+  color: #fff;
+  padding: 0.5rem;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.control-item select:focus, .control-item input:focus {
+  border-color: #07C160;
+}
+
+/* Shuttle Dashboard Page Navigator Grid */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.nav-btn {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid var(--panel-border);
+  color: var(--panel-text);
+  padding: 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  text-align: left;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.nav-btn:hover {
+  background: #07C160;
+  border-color: #07C160;
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: #07C160;
+  border-color: #07C160;
+  box-shadow: 0 0 10px rgba(7, 193, 96, 0.4);
+}
+
+.nav-btn .page-id {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: monospace;
+}
+
+/* System Logs Window */
+.console-logs {
+  font-family: monospace;
+  font-size: 0.75rem;
+  background: #020617;
+  padding: 0.75rem;
+  border-radius: 6px;
+  height: 140px;
+  overflow-y: auto;
+  color: #34d399;
+  border: 1px solid #1e293b;
+}
+
+.log-line {
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+/* Responsive Overrides */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+  .mockup-panel {
+    width: 100%;
+    padding: 2rem 0;
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .control-panel {
+    width: 100%;
+    overflow-y: visible;
+  }
+}
+
+/* ==========================================================================
+   ===== WECHAT EMULATOR COMPONENTS (The phone preview container) =====
+   ========================================================================== */
+
+.app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: var(--app-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Simulated Status Bar */
+.status-bar {
+  height: 44px;
+  background: var(--app-nav-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 12px;
+  color: var(--app-nav-text);
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--app-nav-border);
+  transition: background 0.3s, color 0.3s;
+}
+
+.status-bar .time {
+  font-weight: 600;
+  margin-top: 4px; /* offset for iPhone notch */
+}
+
+.status-icons {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* Simulated Navigation Bar */
+.nav-bar {
+  height: 44px;
+  background: var(--app-nav-bg);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  flex-shrink: 0;
+  position: relative;
+  border-bottom: 1px solid var(--app-nav-border);
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav-bar .back {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--app-nav-text);
+  border-radius: 50%;
+  outline: none;
+}
+
+.nav-bar .back:active {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.nav-bar .title {
+  flex: 1;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--app-nav-text);
+}
+
+/* WeChat Capsule (Capsule Menu Button on Navbar Right) */
+.wechat-capsule {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 62px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 13px;
+  padding: 0 2px;
+  margin-left: auto;
+  backdrop-filter: blur(4px);
+}
+
+.capsule-dot {
+  width: 4px;
+  height: 4px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.capsule-ring {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  position: relative;
+}
+
+.capsule-ring::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #000;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Simulated WeChat Page Container & Routing */
+.page-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  background: var(--app-bg);
+  transition: background 0.3s;
+}
+
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--app-bg);
+  display: none;
+  -webkit-overflow-scrolling: touch;
+  transition: background 0.3s;
+}
+
+.page::-webkit-scrollbar {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  z-index: 1;
+}
+
+/* Page slide-in animation transition */
+.slide-in {
+  animation: pageSlideIn 0.35s cubic-bezier(0.1, 0.76, 0.55, 0.94) forwards;
+}
+
+@keyframes pageSlideIn {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Simulated Bottom Tabbar */
+.tab-bar {
+  height: 56px;
+  background: var(--app-tab-bg);
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--app-tab-border);
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--app-tab-text);
+  font-size: 10px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.tab-item .tab-icon {
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.tab-item.active {
+  color: var(--app-tab-active-text);
+}
+
+.tab-item.active .tab-icon {
+  transform: scale(1.12);
+}
+
+.tab-item:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   ===== MOBILE UI WECHAT STYLE COMPONENT LIBRARY =====
+   ========================================================================== */
+
+/* 1. Card Container (高保真微悬浮卡片) */
+.card {
+  background: var(--app-card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 16px;
+  box-shadow: var(--app-card-shadow);
+  border: 1px solid var(--app-border);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+#app.skin-blue .card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(59, 130, 246, 0.22);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--app-text);
+  margin-bottom: 12px;
+}
+
+/* 2. Form Inputs & Groups (表单组件组) */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--app-text);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.form-label .required {
+  color: #e74c3c;
+  margin-left: 2px;
+}
+
+.form-label .sub {
+  font-size: 12px;
+  color: var(--app-text-muted);
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+.form-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: var(--app-card-bg);
+  color: var(--app-text);
+  transition: var(--transition);
+}
+
+.form-input:focus {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 3px var(--app-primary-light);
+}
+
+.form-input::placeholder {
+  color: var(--app-text-muted);
+  opacity: 0.5;
+}
+
+textarea.form-input {
+  height: auto;
+  padding: 12px 14px;
+  resize: none;
+  line-height: 1.5;
+}
+
+.form-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: var(--app-card-bg);
+  color: var(--app-text);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  transition: var(--transition);
+}
+
+.form-select:focus {
+  border-color: var(--app-primary);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* 3. Option Chip Groups (微信胶囊选项卡) */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  background: var(--app-card-bg);
+  color: var(--app-text);
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.chip.selected {
+  border-color: var(--app-primary);
+  background: var(--app-primary-light);
+  color: var(--app-primary);
+  font-weight: 500;
+}
+
+.chip:active {
+  transform: scale(0.95);
+}
+
+/* 4. Action Buttons (大按钮组件) */
+.btn-primary {
+  display: block;
+  width: 100%;
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+  background: var(--app-primary);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+  background: var(--app-primary-hover);
+}
+
+.btn-secondary {
+  display: block;
+  width: 100%;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  background: var(--app-card-bg);
+  color: var(--app-primary);
+  border: 1px solid var(--app-primary);
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.btn-secondary:active {
+  transform: scale(0.96);
+  background: var(--app-primary-light);
+}
+
+.btn-lg {
+  height: 52px;
+  line-height: 52px;
+  font-size: 16px;
+  border-radius: 26px;
+}
+
+/* 5. Read-Only Comparison Items (两端对齐展示项) */
+.confirm-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--app-border);
+  font-size: 14px;
+}
+
+.confirm-item:last-child {
+  border: none;
+}
+
+.confirm-item .label {
+  color: var(--app-text-muted);
+}
+
+.confirm-item .value {
+  color: var(--app-text);
+  font-weight: 500;
+  text-align: right;
+  max-width: 60%;
+}
+
+/* 6. Form Step Indicatior (扁平表单步骤指示器) */
+.form-step-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 16px;
+}
+
+.form-step-compact .step-txt {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--app-text);
+}
+
+.form-step-compact .step-dot-wrap {
+  display: flex;
+  gap: 6px;
+}
+
+.form-step-compact .step-dot {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--app-border);
+  transition: background 0.3s;
+}
+
+.form-step-compact .step-dot.active {
+  background: var(--app-primary);
+}
+
+/* 7. WeChat Lists & List-items (微信通用列表) */
+.list-group {
+  background: var(--app-card-bg);
+  border-radius: 12px;
+  margin: 12px 16px;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--app-border);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item:active {
+  background: var(--app-primary-light);
+}
+
+.list-item .item-icon {
+  font-size: 20px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-item .item-content {
+  flex: 1;
+}
+
+.list-item .item-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--app-text);
+}
+
+.list-item .item-desc {
+  font-size: 12px;
+  color: var(--app-text-muted);
+  margin-top: 2px;
+}
+
+.list-item .item-arrow {
+  color: var(--app-text-muted);
+  font-size: 14px;
+  margin-left: 8px;
+}
+
+/* 8. Bottom Drawer Panel (底部弹窗抽屉) */
+.bottom-drawer {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: var(--app-card-bg);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+  z-index: 100;
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.3s cubic-bezier(0.1, 0.76, 0.55, 0.94);
+  padding: 20px;
+  border-top: 1px solid var(--app-border);
+}
+
+.bottom-drawer.active {
+  transform: translate3d(0, 0, 0);
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.drawer-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.drawer-close {
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--app-text-muted);
+}
+
+/* Modals Overlay background */
+.modal-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 90;
+  display: none;
+  backdrop-filter: blur(2px);
+}
+
+.modal-overlay.active {
+  display: block;
+}
+
+/* 9. Badges & Tags (常用标签样式) */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tag-red { background: rgba(231, 76, 60, 0.1); color: #e74c3c; }
+.tag-orange { background: rgba(243, 156, 18, 0.1); color: #e67e00; }
+.tag-green { background: rgba(7, 193, 96, 0.1); color: #07C160; }
+.tag-blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+
+/* Miscellaneous spacing helper */
+.space-12 { height: 12px; }
+.space-8 { height: 8px; }
+.text-muted { color: var(--app-text-muted); font-size: 13px; }
+.text-danger { color: #e74c3c; }
+.divider { height: 1px; background: var(--app-border); margin: 12px 0; }
